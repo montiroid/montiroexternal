@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:montiro_external/provider/provider_igloo.dart';
+import 'package:montiro_external/provider/provider_triumpth.dart';
 
 import '../service/service_booking.dart';
 import 'provider_scomadi.dart';
@@ -29,15 +30,17 @@ class ProviderPdfPolishPT with ChangeNotifier {
     }
 
     if (response.detailPackage!.id_perusahaan == 11) {
-       await scomadiPdf(response: response);
+      await scomadiPdf(response: response);
     }
-        if (response.detailPackage!.id_perusahaan == 14) {
-       await iglooPdf(response: response);
+    if (response.detailPackage!.id_perusahaan == 18) {
+      await triumphPdf(response: response);
     }
-    else {
+    if (response.detailPackage!.id_perusahaan == 14) {
+      await iglooPdf(response: response);
+    } else {
       await tokioPdf(response: response);
     }
-   
+
     isLoading = false;
     notifyListeners();
   }

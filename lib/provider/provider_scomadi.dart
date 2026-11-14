@@ -5,6 +5,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import '../model/model_subscribe.dart';
 import 'dart:html' as html;
+
 scomadiPdf({
   required ResponseSubscribe response,
 }) async {
