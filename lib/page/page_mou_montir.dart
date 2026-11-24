@@ -289,8 +289,17 @@ class _PageMouMontirState extends State<PageMouMontir> {
     final bensin = detail.hargaMontirBensin;
     final kunci = detail.hargaMontirKunci;
 
-    // Cek kalo a, b, c, d semuanya kosong, jangan tampilin poin 4
-    if (jumper.isEmpty && ban.isEmpty && bensin.isEmpty && kunci.isEmpty) {
+    // Kumpulkan item yang ada saja (yang tidak kosong), urut a -> e
+    final List<String> items = [
+      if (jumper.isNotEmpty) 'Jasa jumper aki $jumper;',
+      if (ban.isNotEmpty) 'Jasa pergantian ban $ban;',
+      if (bensin.isNotEmpty) 'Jasa pengiriman bensin $bensin;',
+      if (kunci.isNotEmpty) 'Jasa locksmith (kunci tertinggal) $kunci;',
+      'Jasa perawatan dan perbaikan lainnya menyesuaikan dengan harga bengkel.',
+    ];
+
+    // Kalau hanya item terakhir yang tersisa (a, b, c, d kosong semua), sembunyikan poin 4
+    if (items.length == 1) {
       return const SizedBox.shrink();
     }
 
@@ -314,14 +323,15 @@ class _PageMouMontirState extends State<PageMouMontir> {
               children: [
                 Text(
                   'Biaya jasa layanan akan ditanggung oleh Pihak Pertama dan akan dibayarkan kepada Pihak Kedua yaitu:',
-                  style: TextStyle(fontSize: 12, color: Colors.grey.shade800, height: 1.6),
+                  style: TextStyle(
+                      fontSize: 12,
+                      color: Colors.grey.shade800,
+                      height: 1.6),
                 ),
                 const SizedBox(height: 4),
-                if (jumper.isNotEmpty) _buildTextList('a. Jasa jumper aki $jumper;'),
-                if (ban.isNotEmpty) _buildTextList('b. Jasa pergantian ban $ban;'),
-                if (bensin.isNotEmpty) _buildTextList('c. Jasa pengiriman bensin $bensin;'),
-                if (kunci.isNotEmpty) _buildTextList('d. Jasa locksmith (kunci tertinggal) $kunci;'),
-                _buildTextList('e. Jasa perawatan dan perbaikan lainnya menyesuaikan dengan harga bengkel.'),
+                // Generate huruf a, b, c, ... sesuai index item yang tampil
+                for (int i = 0; i < items.length; i++)
+                  _buildTextList('${_letter(i)}. ${items[i]}'),
               ],
             ),
           ),
@@ -330,12 +340,18 @@ class _PageMouMontirState extends State<PageMouMontir> {
     );
   }
 
+  /// Konversi index -> huruf: 0 -> a, 1 -> b, ... 25 -> z
+  String _letter(int index) {
+    return String.fromCharCode(97 + index); // 97 = 'a'
+  }
+
   Widget _buildTextList(String text) {
     return Padding(
       padding: const EdgeInsets.only(left: 10, bottom: 2),
       child: Text(
         text,
-        style: TextStyle(fontSize: 12, color: Colors.grey.shade800, height: 1.6),
+        style: TextStyle(
+            fontSize: 12, color: Colors.grey.shade800, height: 1.6),
       ),
     );
   }

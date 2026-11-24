@@ -59,6 +59,7 @@ class DetailPackage {
     required this.nomor_rangka,
     required this.warna,
     required this.end_at,
+    required this.id_perusahaan_sub,
   });
 
   final int id;
@@ -88,6 +89,7 @@ class DetailPackage {
   //
   final int month;
   final int id_perusahaan;
+    final int id_perusahaan_sub;
   final int quota_towing;
   final int quota_aki_drop;
   final int quota_ban_kempes;
@@ -145,6 +147,7 @@ class DetailPackage {
   }
 
   factory DetailPackage.fromJson(Map<String, dynamic> json) => DetailPackage(
+    id_perusahaan_sub : json["id_perusahaan_sub"] ?? 0,
         end_at: json["end_at"] ?? "",
         warna: json["warna"] ?? "",
         nomor_rangka: json["nomor_rangka"] ?? "",
