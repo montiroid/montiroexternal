@@ -289,7 +289,6 @@ class _PageMouMontirState extends State<PageMouMontir> {
     final bensin = detail.hargaMontirBensin;
     final kunci = detail.hargaMontirKunci;
 
-    // Kumpulkan item yang ada saja (yang tidak kosong), urut a -> e
     final List<String> items = [
       if (jumper.isNotEmpty) 'Jasa jumper aki $jumper;',
       if (ban.isNotEmpty) 'Jasa pergantian ban $ban;',
@@ -298,7 +297,6 @@ class _PageMouMontirState extends State<PageMouMontir> {
       'Jasa perawatan dan perbaikan lainnya menyesuaikan dengan harga bengkel.',
     ];
 
-    // Kalau hanya item terakhir yang tersisa (a, b, c, d kosong semua), sembunyikan poin 4
     if (items.length == 1) {
       return const SizedBox.shrink();
     }
@@ -329,9 +327,8 @@ class _PageMouMontirState extends State<PageMouMontir> {
                       height: 1.6),
                 ),
                 const SizedBox(height: 4),
-                // Generate huruf a, b, c, ... sesuai index item yang tampil
                 for (int i = 0; i < items.length; i++)
-                  _buildTextList('${_letter(i)}. ${items[i]}'),
+                  _buildTextList('- ${items[i]}'),
               ],
             ),
           ),
@@ -340,10 +337,7 @@ class _PageMouMontirState extends State<PageMouMontir> {
     );
   }
 
-  /// Konversi index -> huruf: 0 -> a, 1 -> b, ... 25 -> z
-  String _letter(int index) {
-    return String.fromCharCode(97 + index); // 97 = 'a'
-  }
+
 
   Widget _buildTextList(String text) {
     return Padding(
